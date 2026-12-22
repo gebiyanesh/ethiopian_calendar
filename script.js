@@ -168,7 +168,7 @@ const i18n = {
         diffLabels: { years: "ዓመት", months: "ወርሒ", days: "መዓልቲ", totalDays: "ጠቕላላ መዓልታት", weeks: "ሰሙናት" }
     },
     en: {
-        appTitle: "Gregorian Calendar",
+        appTitle: "Ethiopian Calendar",
         lblShowGeez: "፩፪፫ Ge'ez",
         lblShowHijri: "☪️ Show Hijri",
         months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
@@ -1177,6 +1177,6 @@ renderAll();
 
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch((err) => console.error("SW registration failed:", err));
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
 }
