@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethiopian Calendar</title>
+        <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#059669">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner" id="welcomeBanner">wellcome gebiyanesh yeshwas GUR/00645/17</div>
+        <!-- Top Controls -->
+        <div class="top-controls">
+            <div class="brand-title">📅 <span id="appTitle">Ethiopian Calendar</span></div>
+            <div class="control-buttons">
+                <label class="toggle-chip">
+                    <input type="checkbox" id="showGeezCheck" checked>
+                    <span id="lblShowGeez">፩፪፫ ግዕዝ</span>
+                </label>
+                <label class="toggle-chip">
+                    <input type="checkbox" id="showHijriCheck" checked>
+                    <span id="lblShowHijri">☪️ ሂጅሪ አሳይ</span>
+                </label>
+
+                <!-- Color Palette Picker -->
+                <div class="palette-picker" title="ቀለም ይምረጡ">
+                    <button type="button" class="swatch emerald" data-theme="emerald"></button>
+                    <button type="button" class="swatch royal" data-theme="royal"></button>
+                    <button type="button" class="swatch sunset" data-theme="sunset"></button>
+                </div>
+
+                <select id="langSelect" title="ቋንቋ ይምረጡ">
+                    <option value="am">አማርኛ</option>
+                    <option value="om">Afaan Oromoo</option>
+                    <option value="ti">ትግርኛ</option>
+                    <option value="en" selected>English</option>
+                </select>
+                <button id="themeBtn" type="button" title="ብርሃን / ጨለማ">🌙</button>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <!-- 1. Calendar Section -->
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prevBtn" type="button">❮</button>
+                    <div class="month-year">
+                        <h2 id="monthYear">ታኅሣሥ ፳፻፲፱</h2>
+                        <p id="hijriMonthYear" class="hijri-header-sub"></p>
+                        <p id="todayText"></p>
+                    </div>
+                    <button id="nextBtn" type="button">❯</button>
+                </div>
+
+                <div class="weekdays" id="weekdaysRow"></div>
+                <div class="days" id="daysGrid"></div>
+
+                <div class="legend">
+                    <span><i class="dot today-dot"></i> <small id="lblToday">ዛሬ</small></span>
+                    <span><i class="dot nat-dot"></i> <small id="lblNat">ብሔራዊ/ሃይማኖታዊ</small></span>
+                    <span><i class="dot cult-dot"></i> <small id="lblCult">ባህላዊ/ክልላዊ</small></span>
+                    <span><i class="dot note-dot"></i> <small id="lblNote">ማስታወሻ</small></span>
+                </div>
+
+                <div class="calendar-footer">
+                    <button id="todayBtn" type="button">ወደ ዛሬ ተመለስ</button>
+                </div>
+            </div>
+
+            <!-- 2. Holidays and Personal Note (PIN Protected) Panel -->
+            <div class="side-panel">
+                <div class="selected-date-box">
+                    <h3 id="selectedDateTitle">ቀን ይምረጡ</h3>
+                    <p id="selectedHijriDate" class="hijri-sub"></p>
+                    <p id="selectedGregDate" class="greg-sub"></p>
+                    <div id="holidayBadge" class="holiday-info" style="display: none;"></div>
+                </div>
+
+                <!-- Personal Note (PIN Lock) -->
+                <div class="note-card">
+                    <div class="note-header">
+                        <span id="noteLabel">📝 የግል ማስታወሻ (Note)</span>
+                        <button id="togglePinLockBtn" type="button" class="pin-toggle-btn">🔒 ቆልፍ</button>
+                    </div>
+
+                    <div id="pinLockBox" class="pin-box">
+                        <p id="pinPromptText">ማስታወሻዎችን ለመክፈት ባለ 4-አሃዝ PIN ያስገቡ</p>
+                        <div class="pin-row">
+                            <input type="password" id="pinInput" maxlength="4" inputmode="numeric" placeholder="****">
+                            <button id="pinSubmitBtn" type="button">ክፈት</button>
+                        </div>
+                        <p id="pinErrorMsg" class="error-text"></p>
+                    </div>
+
+                    <div id="noteEditorBox" style="display: none;">
+                        <textarea id="noteInput" rows="3" placeholder="ለዚህ ቀን ማስታወሻ እዚህ ይጻፉ..."></textarea>
+                        <div class="note-actions">
+                            <button id="saveNoteBtn" type="button" class="btn-save">አስቀምጥ</button>
+                            <button id="deleteNoteBtn" type="button" class="btn-delete">አጥፋ</button>
+                        </div>
+                        <p id="saveStatus" class="status-msg"></p>
+                    </div>
+                </div>
+
+                <!-- This Month's Holidays -->
+                <div class="month-holidays-box">
+                    <h4 id="monthHolidaysTitle">የዚህ ወር በዓላት</h4>
+                    <ul id="monthHolidaysList"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Date Converter and Date Difference Calculator -->
+        <div class="tools-grid">
+            <!-- Date Converter -->
+            <div class="tool-panel">
+                <h3 id="convTitle">🔄 ቀን መቀየሪያ (የኢትዮጵያ ↔ ፈረንጆች ↔ ሂጅሪ)</h3>
+                <div class="conv-stack">
+                    <div class="conv-box">
+                        <h4 id="ethToGregTitle">ከኢትዮጵያ ወደ ፈረንጆች እና ሂጅሪ</h4>
+                        <div class="conv-inputs">
+                            <select id="ethMonthSelect"></select>
+                            <input type="number" id="ethDayInput" min="1" max="30" placeholder="ቀን">
+                            <input type="number" id="ethYearInput" min="1900" max="2200" placeholder="ዓመት">
+                            <button id="convertToGregBtn" type="button">ቀይር</button>
+                        </div>
+                        <p id="gregResult" class="conv-result"></p>
+                    </div>
+
+                    <div class="conv-box">
+                        <h4 id="gregToEthTitle">ከፈረንጆች ወደ ኢትዮጵያ እና ሂጅሪ</h4>
+                        <div class="conv-inputs">
+                            <input type="date" id="gregDateInput">
+                            <button id="convertToEthBtn" type="button">ቀይር</button>
+                        </div>
+                        <p id="ethResult" class="conv-result"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Date Difference Calculator -->
+            <div class="tool-panel">
+                <h3 id="diffTitle">⏳ የቀናት ልዩነት ማስያ (በኢትዮጵያ ካሌንደር)</h3>
+                <div class="conv-stack">
+                    <div class="conv-box">
+                        <h4 id="startDateLbl">መነሻ ቀን (Start Date)</h4>
+                        <div class="conv-inputs">
+                            <select id="diffStartMonth"></select>
+                            <input type="number" id="diffStartDay" min="1" max="30" placeholder="ቀን">
+                            <input type="number" id="diffStartYear" min="1900" max="2200" placeholder="ዓመት">
+                        </div>
+                    </div>
+
+                    <div class="conv-box">
+                        <h4 id="endDateLbl">መድረሻ ቀን (End Date)</h4>
+                        <div class="conv-inputs">
+                            <select id="diffEndMonth"></select>
+                            <input type="number" id="diffEndDay" min="1" max="30" placeholder="ቀን">
+                            <input type="number" id="diffEndYear" min="1900" max="2200" placeholder="ዓመት">
+                            <button id="calcDiffBtn" type="button">አስላ</button>
+                        </div>
+                        <div id="diffResult" class="diff-result-box" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
